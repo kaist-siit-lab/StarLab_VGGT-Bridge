@@ -101,7 +101,9 @@ def main():
     print("Output Path:", args.output_path)
     os.makedirs(args.output_path, exist_ok=True)
     
-    device = "cuda" if torch.cuda.is_available() else "cpu"
+    if not torch.cuda.is_available():
+        raise SystemExit("VGGT-Bridge requires a CUDA GPU.")
+    device = "cuda"
     # bfloat16 is supported on Ampere GPUs (Compute Capability 8.0+)
     dtype = torch.bfloat16 if torch.cuda.get_device_capability()[0] >= 8 else torch.float16
 
