@@ -261,8 +261,8 @@ def optimized_vectorized_reservoir_sampling(
 def save_camera_poses(all_camera_extrinsics, all_camera_intrinsics, sim3_list, output_path, num_imgs):
         '''
         Save camera poses from all chunks to txt and ply files
-        - txt file: Each line contains a 4x4 C2W matrix flattened into 16 numbers
-        - ply file: Camera poses visualized as points with different colors for each chunk
+        - camera_poses.txt: one line per frame, 3x4 C2W matrix flattened row-major (12 numbers, KITTI format)
+        - intrinsic.txt: fx fy cx cy per frame
         '''
         
         all_poses = [None] * num_imgs
