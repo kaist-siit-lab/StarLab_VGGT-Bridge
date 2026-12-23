@@ -25,6 +25,9 @@ pip install -r requirements.txt
 
 python setup.py install
 ```
+If building `sim3solve` fails, `run.py` still works and falls back to the Python solver automatically.
+To build it, use a CUDA toolkit (`nvcc`) that matches the CUDA version of the installed PyTorch (cu121). Eigen 3.4.0 is bundled under `thirdparty/`.
+
 
 Download the VGGT checkpoint.
 
