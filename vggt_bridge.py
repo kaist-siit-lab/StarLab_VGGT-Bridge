@@ -12,6 +12,7 @@ import scipy
 import pypose as pp
 
 import os
+import re
 from glob import glob
 from tqdm import tqdm
 import time
@@ -215,7 +216,9 @@ class VGGTBridge:
         
         
     def load_images(self, image_dir):
-        self.image_paths = sorted([f for f in glob(os.path.join(image_dir, '*')) if f.lower().endswith(('.png', '.jpg', '.jpeg'))])
+        self.image_paths = sorted(
+            [f for f in glob(os.path.join(image_dir, '*')) if f.lower().endswith(('.png', '.jpg', '.jpeg'))],
+            key=lambda p: [int(t) if t.isdigit() else t for t in re.split(r"(\d+)", os.path.basename(p))])
         images = load_images_rgb(self.image_paths)
         images_array = np.stack(images)
         vgg_input, patch_width, patch_height = get_vgg_input_imgs(images_array)
