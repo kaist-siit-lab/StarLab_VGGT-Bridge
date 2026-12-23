@@ -43,10 +43,19 @@ bash scripts/run_vkitti.sh <vkitti_root> results/vkitti
 bash scripts/run_waymo.sh  <waymo_root>  results/waymo
 ```
 
-Each run writes `camera_poses.txt` to its output folder.
-When `--gt_pose_path` is given, `run.py` also writes `result.txt` with the translation ATE after Sim(3) alignment, which is the metric reported in the paper.
-Add `--full_ate` to also write the full-transformation ATE to `result_full.txt`.
-The same metrics can be computed from saved poses.
+## Outputs
+
+Each run writes the following files to `--output_path`.
+
+| File | Written when | Content |
+|---|---|---|
+| `camera_poses.txt` | always | Camera poses of all frames |
+| `intrinsic.txt` | always | Camera intrinsics of all frames |
+| `points_3d.ply` | `--save_points` | Aligned point cloud of all chunks |
+| `result.txt` | `--gt_pose_path` | Translation ATE after Sim(3) alignment |
+| `result_full.txt` | `--gt_pose_path` and `--full_ate` | Full-transformation ATE after Sim(3) alignment |
+| `trajectory.png` | `--gt_pose_path` | Estimated (green) and ground-truth (gray dashed) trajectories in the x-z plane |
+
 
 ```
 python scripts/eval_ate.py --gt <gt_poses.txt> --est results/kitti/00/camera_poses.txt [--full]
