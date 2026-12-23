@@ -226,6 +226,10 @@ class VGGTBridge:
         
         
     def load_model(self, ckpt='./ckpt/model_tracker_fixed_e20.pt'):
+        if not os.path.isfile(ckpt):
+            raise FileNotFoundError(
+                f"{ckpt} not found. Download it with: "
+                "wget -P ckpt https://huggingface.co/facebook/VGGT_tracker_fixed/resolve/main/model_tracker_fixed_e20.pt")
         print(f"Loading model: '{ckpt}'")
         model = VGGT(merging=0, vis_attn_map=False)
         ckpt = torch.load(ckpt, map_location="cpu")
