@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+title: "VGGT-Bridge: Beyond Sequential Pose Graphs via Coarse-Stride Skip Edges"
+authors:
+  - family-names: Choi
+    given-names: Sungjae
+  - family-names: Bae
+    given-names: Hanna
+  - family-names: Baek
+    given-names: Sunghyun
+  - family-names: Kim
+    given-names: Junmo
+year: 2026
+repository-code: "https://github.com/kaist-siit-lab/StarLab_VGGT-Bridge"
+preferred-citation:
+  type: article
+  title: "VGGT-Bridge: Beyond Sequential Pose Graphs via Coarse-Stride Skip Edges"
+  authors:
+    - family-names: Choi
+      given-names: Sungjae
+    - family-names: Bae
+      given-names: Hanna
+    - family-names: Baek
+      given-names: Sunghyun
+    - family-names: Kim
+      given-names: Junmo
+  journal: "arXiv preprint arXiv:2610.06594"
+  year: 2026
+  url: "https://arxiv.org/abs/2610.06594"
