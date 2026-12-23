@@ -17,7 +17,6 @@ setup(
                 'nvcc': ['-O3'],
             },
             include_dirs=[
-                '/usr/include/eigen3',
                 osp.join(ROOT, 'thirdparty/eigen-3.4.0')]
             )
     ],
