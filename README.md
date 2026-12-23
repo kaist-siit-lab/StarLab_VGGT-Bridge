@@ -46,6 +46,12 @@ bash scripts/run_vkitti.sh <vkitti_root> results/vkitti
 bash scripts/run_waymo.sh  <waymo_root>  results/waymo
 ```
 
+Virtual KITTI does not ship `poses_cam0_kitti_inv.txt`. Convert the world-to-camera extrinsics of each scene and condition first.
+
+```
+python scripts/convert_vkitti_poses.py <vkitti_root>/<Scene>/<cond>/extrinsic.txt <vkitti_root>/<Scene>/<cond>/poses_cam0_kitti_inv.txt
+```
+
 ## Outputs
 
 Each run writes the following files to `--output_path`.
