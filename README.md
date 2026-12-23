@@ -59,6 +59,11 @@ Each run writes the following files to `--output_path`.
 | `result_full.txt` | `--gt_pose_path` and `--full_ate` | Full-transformation ATE after Sim(3) alignment |
 | `trajectory.png` | `--gt_pose_path` | Estimated (green) and ground-truth (gray dashed) trajectories in the x-z plane |
 
+`camera_poses.txt` has one line per frame with a 3x4 C2W matrix flattened row-major (12 numbers, KITTI format).
+`intrinsic.txt` has one line per frame in the form `fx fy cx cy`.
+
+The same metrics can be computed from saved poses.
+
 
 ```
 python scripts/eval_ate.py --gt <gt_poses.txt> --est results/kitti/00/camera_poses.txt [--full]
