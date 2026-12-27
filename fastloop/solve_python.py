@@ -2,7 +2,6 @@ import torch
 import numpy as np
 from scipy.sparse import coo_matrix, csc_matrix
 from scipy.sparse.linalg import spsolve
-from typing import Tuple, List
 
 def solve_sparse(A: csc_matrix, b: np.ndarray, freen: int) -> np.ndarray:
     """Solve linear system A * delta = b, supports submatrix solving"""

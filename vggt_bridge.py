@@ -8,13 +8,10 @@
 import torch
 import numpy as np
 import trimesh
-import scipy
-import pypose as pp
 
 import os
 import re
 from glob import glob
-from tqdm import tqdm
 import time
 
 from vggt.models.vggt import VGGT
