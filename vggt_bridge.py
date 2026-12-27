@@ -219,6 +219,9 @@ class VGGTBridge:
         self.image_paths = sorted(
             [f for f in glob(os.path.join(image_dir, '*')) if f.lower().endswith(('.png', '.jpg', '.jpeg'))],
             key=lambda p: [int(t) if t.isdigit() else t for t in re.split(r"(\d+)", os.path.basename(p))])
+        self.image_paths = self.image_paths[::self.args.frame_stride]
+        if self.args.max_frames:
+            self.image_paths = self.image_paths[:self.args.max_frames]
         images = load_images_rgb(self.image_paths)
         images_array = np.stack(images)
         vgg_input, patch_width, patch_height = get_vgg_input_imgs(images_array)
