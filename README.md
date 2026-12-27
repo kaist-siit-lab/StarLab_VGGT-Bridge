@@ -72,7 +72,7 @@ The same metrics can be computed from saved poses.
 
 
 ```
-python scripts/eval_ate.py --gt <gt_poses.txt> --est results/kitti/00/camera_poses.txt [--full]
+python scripts/eval_ate.py --gt <gt_poses.txt> --est results/kitti/00/camera_poses.txt [--full] [--rpe]
 ```
 
 ## Custom data
