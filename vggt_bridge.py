@@ -12,6 +12,7 @@ import scipy
 import pypose as pp
 
 import os
+import json
 import re
 from glob import glob
 from tqdm import tqdm
@@ -847,6 +848,9 @@ class VGGTBridge:
 
         end = time.time()
         print("Elapsed Time for Whole Process: ", end - start)
+        timing["total"] = end - start
+        with open(os.path.join(self.args.output_path, "timing.json"), "w") as f:
+            json.dump(timing, f, indent=2)
 
         save_camera_poses(self.camera_extrinsics, self.camera_intrinsics, sim3_list, self.args.output_path, num_imgs=self.vgg_input.shape[0])
         if self.args.save_points:
