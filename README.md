@@ -119,6 +119,10 @@ See the [parameter reference](docs/PARAMETERS.md) for all options of `run.py`.
 
 This work was supported by Institute of Information & Communications Technology Planning & Evaluation (IITP) grant funded by the Korea government (MSIT) (RS-2024-00439020, Developing Sustainable, Real-Time Generative AI for Multimodal Interaction, SW Starlab).
 
+본 연구는 2024년도 정부(과학기술정보통신부)의 재원으로 정보통신기획평가원의 지원을 받아 수행된 연구임
+
+(RS-2024-00439020, 지속가능한 실시간 멀티모달 인터렉티브 생성 AI 개발, SW컴퓨팅산업원천기술개발사업 (SW스타랩))
+
 This repository is built upon [SwiftVGGT](https://github.com/Jho-Yonsei/SwiftVGGT) ([paper](https://arxiv.org/abs/2511.18290)), and also uses code from [VGGT-Long](https://github.com/DengKaiCQ/VGGT-Long) ([paper](https://arxiv.org/abs/2507.16443)), [VGGT](https://github.com/facebookresearch/vggt), and [FastVGGT](https://github.com/mystorm16/FastVGGT).
 We thank the authors for releasing their code.
 
