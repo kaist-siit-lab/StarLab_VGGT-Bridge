@@ -12,6 +12,7 @@ import scipy
 import pypose as pp
 
 import os
+import json
 import re
 from glob import glob
 from tqdm import tqdm
@@ -815,27 +816,44 @@ class VGGTBridge:
     @torch.no_grad()
     def run(self):
         start = time.time()
+        timing = {}
 
+        def tick(name, t):
+            timing[name] = time.time() - t
+            print(f"[time] {name}: {timing[name]:.1f}s")
+
+        t = time.time()
         patch_tokens, loop_results = self.run_loop_detection(self.args)
+        tick("loop_detection", t)
 
+        t = time.time()
         self.run_temporal_chunks(patch_tokens)
+        tick("temporal_chunks", t)
+
+        t = time.time()
         self.run_loop_centric_chunks(patch_tokens, loop_results)
         self.get_sim3_for_loops()
         self.build_skip_edges()
         self._free_coarse_predictions()
+        tick("loop_centric_chunks_and_skip_edges", t)
 
+        t = time.time()
         edges = self.build_pose_graph_edges()
         initial_poses = self.loop_optimizer.sequential_to_absolute_poses(self.chunk_sets[0]["sim3_list"])
         optimized_abs = self.loop_optimizer.optimize_graph(initial_poses, edges)
-
         sim3_list = self.loop_optimizer.absolute_to_sequential_transforms(optimized_abs)
-
         sim3_list = accumulate_sim3_transforms(sim3_list)
+        tick("pose_graph_optimization", t)
 
+        t = time.time()
         points_3d, colors = self.align_chunks(sim3_list)
+        tick("align_chunks", t)
 
         end = time.time()
         print("Elapsed Time for Whole Process: ", end - start)
+        timing["total"] = end - start
+        with open(os.path.join(self.args.output_path, "timing.json"), "w") as f:
+            json.dump(timing, f, indent=2)
 
         save_camera_poses(self.camera_extrinsics, self.camera_intrinsics, sim3_list, self.args.output_path, num_imgs=self.vgg_input.shape[0])
         if self.args.save_points:
