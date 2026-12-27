@@ -86,6 +86,7 @@ python run.py --image_dir <image_dir> --output_path <output_dir> --save_points
 
 To run the SwiftVGGT baseline, disable the skip edges with `--coarse_strides ''`.
 To keep every coarse chunk forward-anchored, pass `--adaptive_strides ''`.
+See the [parameter reference](docs/PARAMETERS.md) for all options of `run.py`.
 
 ## Acknowledgements
 
