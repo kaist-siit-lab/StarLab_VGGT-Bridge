@@ -39,6 +39,7 @@ wget -P ckpt https://huggingface.co/facebook/VGGT_tracker_fixed/resolve/main/mod
 ## Reproducing the paper
 
 All benchmarks share the settings in `scripts/common.sh`, which are also the defaults of `run.py`.
+Before a benchmark, check that each ground-truth file matches its images with `python scripts/check_pose_file.py <gt_poses.txt> <image_dir>`.
 
 ```
 bash scripts/run_kitti.sh  <kitti_root>  results/kitti
