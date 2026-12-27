@@ -93,6 +93,16 @@ The same metrics can be computed from saved poses.
 python scripts/eval_ate.py --gt <gt_poses.txt> --est results/kitti/00/camera_poses.txt [--full] [--rpe]
 ```
 
+## Docker
+
+To run in a container instead of a local environment:
+
+```
+docker build -t vggt-bridge .
+docker run --gpus all -v <data_root>:/data -v $(pwd)/ckpt:/workspace/VGGT-Bridge/ckpt vggt-bridge \
+  python run.py --image_dir /data/<image_dir> --output_path /data/<output_dir>
+```
+
 ## Custom data
 
 The defaults of `run.py` are the settings used in the paper.
