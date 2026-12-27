@@ -23,6 +23,8 @@ def main():
     parser.add_argument("--output_path", type=Path, required=True)
     parser.add_argument("--save_points", action='store_true')
     parser.add_argument("--full_ate", action='store_true', help="Also report the full-transformation ATE (result_full.txt).")
+    parser.add_argument("--frame_stride", type=int, default=1,
+                        help="Use every N-th image. Evaluation against --gt_pose_path is only valid with the default 1.")
     # Temporal Chunks
     parser.add_argument("--chunk_size", type=int, default=75)
     parser.add_argument("--overlap_size", type=int, default=30)
