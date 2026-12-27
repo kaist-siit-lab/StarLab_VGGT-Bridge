@@ -36,6 +36,23 @@ mkdir -p ckpt
 wget -P ckpt https://huggingface.co/facebook/VGGT_tracker_fixed/resolve/main/model_tracker_fixed_e20.pt
 ```
 
+## Dataset layout
+
+```
+# KITTI Odometry 00-10
+<kitti_root>/sequences/<seq>/image_2/*.png
+<kitti_root>/poses/<seq>.txt
+
+# Virtual KITTI 1.3.1, 5 scenes x 6 conditions
+<vkitti_root>/<Scene>/<cond>/frames/rgb/Camera_0/*.jpg
+<vkitti_root>/<Scene>/<cond>/poses_cam0_kitti_inv.txt   (camera-to-world, KITTI format)
+
+# Waymo Open, front camera
+<waymo_root>/<segment>/image_0/*.png
+<waymo_root>/<segment>/poses_camera.txt   (camera-to-world, KITTI format)
+```
+
+
 ## Reproducing the paper
 
 All benchmarks share the settings in `scripts/common.sh`, which are also the defaults of `run.py`.
