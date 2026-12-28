@@ -2,6 +2,11 @@
 
 The defaults are the settings used in the paper.
 
+## Precision
+
+There is no argument for the inference dtype. `run.py` selects it from the GPU and prints it at startup:
+bfloat16 on GPUs with compute capability 8.0 or higher (Ampere and newer), and float16 on older GPUs.
+
 ## Input and output
 
 | Argument | Default | Description |
