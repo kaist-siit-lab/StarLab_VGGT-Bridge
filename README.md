@@ -29,6 +29,8 @@ If building `sim3solve` fails, `run.py` still works and falls back to the Python
 To build it, use a CUDA toolkit (`nvcc`) that matches the CUDA version of the installed PyTorch (cu121). Eigen 3.4.0 is bundled under `thirdparty/`.
 
 
+`run.py` requires a CUDA GPU. CPU inference is not supported.
+
 Download the VGGT checkpoint.
 
 ```
